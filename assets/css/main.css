@@ -1,0 +1,458 @@
+/* ------------------------------------------------------------------------
+   Colors
+   ------------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #fff;
+  --fg: #212121;           /* strongest text */
+  --text: #4c4c4c;         /* body copy, 8.6:1 on --bg */
+  --heading: #333;
+  --muted: #666;           /* dates, tags, footer, 5.7:1 on --bg */
+  --rule: #ccc;
+  --code-bg: #f1f1f1;
+  --link-underline: #aaa;
+  --pre-border: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --fg: #ececec;
+    --text: #c8c8c8;       /* 11:1 on --bg */
+    --heading: #e2e2e2;
+    --muted: #9a9a9a;      /* 6.4:1 on --bg */
+    --rule: #3a3a3a;
+    --code-bg: #262626;
+    --link-underline: #666;
+    /* Chroma's dark code blocks need an edge against a dark page. */
+    --pre-border: #3a3a3a;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Page
+   ------------------------------------------------------------------------ */
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Roboto Slab", serif;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+main {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------------
+   Headings. Each page has one h1 (its title); Markdown "##" is an h2.
+   ------------------------------------------------------------------------ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  line-height: 1.25;
+  color: var(--heading);
+}
+
+#content h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+#content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+#content h4,
+#content h5,
+#content h6 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#content h2,
+#content h3,
+#content h4,
+#content h5,
+#content h6 {
+  margin: 1.75em 0 0.5em;
+}
+
+.subheading {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------------
+   Links
+   ------------------------------------------------------------------------ */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+/* Links in running text must look like links. */
+#content a,
+.subheading a,
+.masthead nav a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  text-decoration-color: var(--link-underline);
+}
+
+#content a:hover,
+.subheading a:hover,
+.masthead nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------------
+   Body copy: book-style paragraphs, indented rather than spaced. The first
+   paragraph after a heading, list, or other block is not indented.
+   ------------------------------------------------------------------------ */
+
+#content p {
+  margin: 0;
+}
+
+#content p + p {
+  text-indent: 2em;
+}
+
+#content ul,
+#content ol,
+#content pre,
+#content blockquote,
+#content table,
+#content figure,
+#content .highlight {
+  margin: 1em 0;
+}
+
+#content li + li {
+  margin-top: 0.25em;
+}
+
+#content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+}
+
+/* ------------------------------------------------------------------------
+   Code
+   ------------------------------------------------------------------------ */
+
+code,
+pre,
+kbd {
+  font-family: "Roboto Mono", monospace;
+}
+
+#content :not(pre) > code,
+#content kbd {
+  font-size: 0.875em;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background-color: var(--code-bg);
+  color: var(--fg);
+}
+
+pre {
+  font-size: 0.875em;
+  line-height: 1.5;
+  padding: 1em;
+  border: 1px solid var(--pre-border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* Chroma wraps highlighted blocks in div.highlight > pre. */
+#content .highlight pre {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------------
+   Masthead: a small nameplate and the menu, ruled off from the page.
+   ------------------------------------------------------------------------ */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25em 1.5em;
+  padding: 1.25rem 0 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nameplate {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.nameplate:hover {
+  text-decoration: none;
+}
+
+.masthead nav ul {
+  display: flex;
+  gap: 1.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------------
+   Page title block: the one large heading, with its date and tags.
+   ------------------------------------------------------------------------ */
+
+.page-header {
+  margin: 2.5rem 0 1.75rem;
+}
+
+.page-title {
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.page-title-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.page-title-tag svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 1.25em;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  padding: 2em;
+  margin-top: 2.25em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------------
+   Landing and 404 splash pages
+   ------------------------------------------------------------------------ */
+
+.idfc {
+  padding-top: 30vh;
+  display: flex;
+  justify-content: center;
+}
+
+.idfc div {
+  width: fit-content;
+}
+
+.idfc .subheading {
+  font-size: 1.25rem;
+}
+
+.idfc h1 {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-top: 0.1em;
+}
+
+.idfc h2 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-top: 0.25em;
+}
+
+/* ------------------------------------------------------------------------
+   Lists of pages
+   ------------------------------------------------------------------------ */
+
+.archive {
+  margin-top: 0.5rem;
+}
+
+.year + .year {
+  margin-top: 2.25rem;
+}
+
+.year-label {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.entry-date {
+  padding-top: 0.3rem;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.entry h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.entry p {
+  margin: 0.3em 0 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* The tag index: one row per tag, name on the left and count on the right. */
+.terms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.terms li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.terms code {
+  font-size: 1.05rem;
+  color: var(--heading);
+}
+
+.terms span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+nav.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5em;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------------
+   Tags
+   ------------------------------------------------------------------------ */
+
+div.tags {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+div.tags svg {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.3em;
+}
+
+div.tags ul {
+  padding: 0;
+  margin: 0 0.5em;
+}
+
+div.tags ul li {
+  list-style: none;
+  display: inline;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.9em;
+}
+
+div.tags ul li:after {
+  content: " • ";
+}
+
+div.tags ul li:last-child:after {
+  content: none;
+}
+
+/* ------------------------------------------------------------------------
+   Narrow screens
+   ------------------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+  /* Date above the title rather than in its own column. */
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .entry-date {
+    padding-top: 0;
+  }
+
+  .page-header {
+    margin-top: 1.75rem;
+  }
+
+  .page-title {
+    font-size: 1.85rem;
+  }
+
+  .idfc {
+    padding-top: 20vh;
+  }
+
+  .idfc h1 {
+    font-size: 2.25rem;
+  }
+}

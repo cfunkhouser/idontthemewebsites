@@ -1,0 +1,15 @@
+# Theme defaults; sites importing this module may override any of these.
+
+[module]
+  [module.hugoVersion]
+    min = "0.146.0"
+
+[params]
+  dateFormat = "January 02, 2006"
+  listDateFormat = "Jan 02"
+
+[markup.highlight]
+  style = "monokai"
+
+[pagination]
+  pagerSize = 5

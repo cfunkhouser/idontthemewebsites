@@ -1,0 +1,15 @@
+{{ define "main" }}
+<main>
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  <ul class="terms">
+    {{- range .Data.Terms.ByCount }}
+    <li>
+      <a href="{{ .Page.RelPermalink }}"><code>{{ .Name }}</code></a>
+      <span>{{ .Count }} {{ cond (eq .Count 1) "thing" "things" }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</main>
+{{ end }}

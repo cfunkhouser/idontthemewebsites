@@ -1,0 +1,16 @@
+{{ define "main" }}
+<main>
+  <article>
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+      <div class="meta">
+        {{ partial "date.html" . }}
+        {{ partial "tags.html" . }}
+      </div>
+    </header>
+    <section id="content">
+      {{ .Content }}
+    </section>
+  </article>
+</main>
+{{ end }}

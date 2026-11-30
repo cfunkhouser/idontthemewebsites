@@ -1,0 +1,9 @@
+{{ define "main" }}
+<main>
+  <header class="page-header">
+    <h1 class="page-title page-title-tag">{{ partial "tag-icon.html" 28 }}<code>{{ .Data.Term | default .Title }}</code></h1>
+    <p class="meta">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "thing" "things" }} tagged</p>
+  </header>
+  {{ partial "paged-list.html" . }}
+</main>
+{{ end }}

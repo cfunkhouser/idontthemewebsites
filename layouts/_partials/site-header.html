@@ -1,0 +1,12 @@
+<header class="masthead">
+  <a class="nameplate" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  {{- with site.Menus.main }}
+  <nav aria-label="Main">
+    <ul>
+      {{- range . }}
+      <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+</header>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  {{- /* The landing and 404 pages are centered splash pages without the site header. */}}
+  {{- if not (or .IsHome (eq .Kind "404")) }}
+  {{ partial "site-header.html" . }}
+  {{- end }}
+  {{ block "main" . }}{{ end }}
+  {{- if not .IsHome }}
+  {{ partial "footer.html" . }}
+  {{- end }}
+</body>
+</html>

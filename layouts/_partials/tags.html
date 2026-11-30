@@ -1,0 +1,10 @@
+{{- with .GetTerms "tags" }}
+<div class="tags">
+  {{ partial "tag-icon.html" 16 }}
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Data.Term | default .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

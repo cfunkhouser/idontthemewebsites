@@ -1,0 +1,9 @@
+<li class="entry">
+  <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.listDateFormat }}</time>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{- with .Description | default (.Summary | plainify) }}
+    <p>{{ . }}</p>
+    {{- end }}
+  </div>
+</li>

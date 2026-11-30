@@ -1,0 +1,5 @@
+<span class="subheading">
+  {{- with site.Params.whoami }}I am {{ . }}. {{ end -}}
+  I do
+  {{- range $i, $m := site.Menus.main }}{{ if $i }} and{{ end }} <a href="{{ $m.URL }}">{{ $m.Name }}</a>{{ end }}.
+</span>

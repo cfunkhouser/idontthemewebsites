@@ -1,0 +1,3 @@
+{{- with .Date }}{{ if not .IsZero -}}
+<time class="date" datetime="{{ .Format "2006-01-02" }}">{{ .Format site.Params.dateFormat }}</time>
+{{- end }}{{ end -}}

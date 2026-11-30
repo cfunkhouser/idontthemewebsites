@@ -1,0 +1,18 @@
+{{- /*
+  Resolve Markdown image destinations, in order: a resource in the page's
+  bundle, a file in the site's static directory (so "foo.png" finds
+  static/foo.png), and finally the destination as written.
+*/ -}}
+{{- $u := urls.Parse .Destination }}
+{{- $src := .Destination }}
+{{- if not $u.IsAbs }}
+  {{- with .PageInner.Resources.Get $u.Path }}
+    {{- $src = .RelPermalink }}
+  {{- else }}
+    {{- $p := strings.TrimPrefix "/" $u.Path }}
+    {{- if fileExists (path.Join "static" $p) }}
+      {{- $src = $p | relURL }}
+    {{- end }}
+  {{- end }}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

@@ -1,0 +1,21 @@
+{{- /* Pages grouped by year, newest first, with a short date beside each title. */}}
+{{- $pager := .Paginate (.Pages.GroupByDate "2006") }}
+<div class="archive">
+  {{- range $pager.PageGroups }}
+  <section class="year">
+    <h2 class="year-label">{{ .Key }}</h2>
+    <ul class="entries">
+      {{- range .Pages }}
+      {{ partial "list-entry.html" . }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{- if gt $pager.TotalPages 1 }}
+<nav class="pager">
+  {{- with $pager.Prev }}<a href="{{ .URL }}">&larr; Newer</a>{{ end }}
+  <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+  {{- with $pager.Next }}<a href="{{ .URL }}">Older &rarr;</a>{{ end }}
+</nav>
+{{- end }}
