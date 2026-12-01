@@ -1,6 +1,9 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto+Slab:wght@300;400;600&display=swap">
+{{- /*
+  Fonts are served from this site (static/fonts), not a third party. Preload
+  the two files nearly every page needs: Latin body text and headings.
+*/}}
+<link rel="preload" href="{{ "fonts/roboto-serif/roboto-serif-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/roboto-slab/roboto-slab-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- with resources.Get "css/main.css" }}
 {{- $css := . }}
 {{- if hugo.IsProduction }}{{ $css = . | minify | fingerprint }}{{ end }}

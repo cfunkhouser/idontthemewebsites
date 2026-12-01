@@ -1,0 +1,4 @@
+{{- /* Optional subtitle from the page's front matter. Inline Markdown works. */ -}}
+{{- with .Params.subtitle }}
+<p class="page-subtitle">{{ $.RenderString . }}</p>
+{{- end -}}

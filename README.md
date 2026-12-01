@@ -28,6 +28,14 @@ The theme is a Hugo module. In the site's `hugo.toml`:
 The site's `main` menu appears in the masthead on inner pages and in the "I do
 Code and Things." line on the home page.
 
+### Front matter
+
+Beyond Hugo's standard fields, pages can set:
+
+| Field      | Purpose                                                        |
+| ---------- | -------------------------------------------------------------- |
+| `subtitle` | Shown under the page title, on posts and list pages. Inline Markdown works. |
+
 ### Markdown
 
 Each page's title is its only `<h1>`, so start post sections at `##`. Code

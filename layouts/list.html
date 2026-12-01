@@ -2,6 +2,7 @@
 <main>
   <header class="page-header">
     <h1 class="page-title">{{ .Title }}</h1>
+    {{ partial "subtitle.html" . }}
     {{- with .Description }}
     <p class="meta">{{ . }}</p>
     {{- end }}

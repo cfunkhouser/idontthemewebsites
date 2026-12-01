@@ -1,4 +1,83 @@
 /* ------------------------------------------------------------------------
+   Fonts, served from static/fonts (variable weight; Latin and Latin
+   Extended). Roboto Slab for headings and site chrome, Roboto Serif (which
+   has true italics) for running text, Roboto Mono for code. Licenses sit
+   next to the files.
+   ------------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Roboto Serif";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-serif/roboto-serif-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-serif/roboto-serif-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-serif/roboto-serif-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-serif/roboto-serif-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-slab/roboto-slab-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-slab/roboto-slab-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("../fonts/roboto-mono/roboto-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("../fonts/roboto-mono/roboto-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ------------------------------------------------------------------------
    Colors
    ------------------------------------------------------------------------ */
 
@@ -53,6 +132,32 @@ main {
   color: var(--text);
 }
 
+/* Running text is set in Roboto Serif, a step larger than the site chrome. */
+#content,
+.entry p,
+.page-subtitle {
+  font-family: "Roboto Serif", Georgia, serif;
+}
+
+#content {
+  font-size: 1.125rem;
+}
+
+/* Avoid lopsided multi-line headings and one-word last lines, where the
+   browser supports it. */
+h1,
+h2,
+h3,
+.page-subtitle {
+  text-wrap: balance;
+}
+
+#content p,
+#content li,
+.entry p {
+  text-wrap: pretty;
+}
+
 /* ------------------------------------------------------------------------
    Headings. Each page has one h1 (its title); Markdown "##" is an h2.
    ------------------------------------------------------------------------ */
@@ -68,20 +173,28 @@ h6 {
   color: var(--heading);
 }
 
+#content h2,
+#content h3,
+#content h4,
+#content h5,
+#content h6 {
+  font-family: "Roboto Slab", serif;
+}
+
 #content h2 {
-  font-size: 1.35rem;
+  font-size: 1.3em;
   font-weight: 600;
 }
 
 #content h3 {
-  font-size: 1.15rem;
+  font-size: 1.15em;
   font-weight: 600;
 }
 
 #content h4,
 #content h5,
 #content h6 {
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 600;
 }
 
@@ -128,22 +241,30 @@ a:hover {
 }
 
 /* ------------------------------------------------------------------------
-   Body copy: book-style paragraphs, indented rather than spaced. The first
-   paragraph after a heading, list, or other block is not indented.
+   Body copy: block paragraphs, separated by a full line of space rather
+   than indented. Headings sit closer to the text they introduce.
    ------------------------------------------------------------------------ */
 
 #content p {
-  margin: 0;
+  margin: 1em 0;
 }
 
-#content p + p {
-  text-indent: 2em;
+#content h2 + p,
+#content h3 + p,
+#content h4 + p,
+#content h5 + p,
+#content h6 + p {
+  margin-top: 0;
+}
+
+#content li p,
+#content blockquote p {
+  margin: 0;
 }
 
 #content ul,
 #content ol,
 #content pre,
-#content blockquote,
 #content table,
 #content figure,
 #content .highlight {
@@ -159,6 +280,26 @@ a:hover {
   max-width: 100%;
   height: auto;
   margin: 1em auto;
+}
+
+/* ------------------------------------------------------------------------
+   Quotes: set off by a rule on the left, matching the theme's other rules,
+   in the slightly stronger heading color. Roboto Slab has no italic.
+   ------------------------------------------------------------------------ */
+
+#content blockquote {
+  margin: 1.5em 0;
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 3px solid var(--rule);
+  color: var(--heading);
+}
+
+#content blockquote p + p {
+  margin-top: 0.75em;
+}
+
+#content blockquote strong {
+  font-weight: 600;
 }
 
 /* ------------------------------------------------------------------------
@@ -239,6 +380,14 @@ pre {
   font-size: 2.25rem;
   font-weight: 300;
   line-height: 1.2;
+}
+
+.page-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
 .page-title-tag {
@@ -351,7 +500,7 @@ footer {
 
 .entry p {
   margin: 0.3em 0 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text);
 }
 
@@ -446,6 +595,10 @@ div.tags ul li:last-child:after {
 
   .page-title {
     font-size: 1.85rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.15rem;
   }
 
   .idfc {
